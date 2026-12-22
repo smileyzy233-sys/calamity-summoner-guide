@@ -179,6 +179,27 @@ button,a,select{touch-action:manipulation}
  .rack .strip:has(>.slot:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .rack .slot em.farmor{white-space:normal;padding-inline:4px}
+
+.fpen{color:#784304;background:#ffebbc}.flife{color:#08604f;background:#cff1df}
+.forgebar .forgemeta b{font-weight:600;color:#395963}
+.forgebar .flyhint{font-size:13px;color:#475e69;margin-top:5px}
+.forgebar .focusline{font-size:14px;line-height:1.65;padding:9px 0 0;border-top:1px solid #d5e4da;margin-top:9px}
+.forgebar .focusline b{color:#145d53;font-size:14px}
+.pierce{display:flex;align-items:center;min-height:42px;gap:8px;font-size:14px;color:#214e47;font-weight:600;text-align:left}
+.pierce i{display:block;flex-shrink:0;width:32px;height:19px;background:#73838d;padding:3px;border-radius:12px}
+.pierce i:before{display:block;content:"";background:white;width:13px;height:13px;border-radius:50%}
+.pierce[aria-checked=true] i{background:#0e735d}.pierce[aria-checked=true] i:before{transform:translateX(13px)}
+.rollsum{font-size:13px;line-height:1.7;color:#394f5c}
+.rollsum summary,.forgebook summary{cursor:pointer;color:var(--leaf);font-weight:600;padding:6px 0;min-height:34px}
+.rollsum summary{border-top:1px solid #d5e4da}
+.rollsum .bonusline{line-height:1.9;font-size:14px;color:#173949;margin:6px 0;overflow-wrap:anywhere}
+.rollsum p{margin:6px 0}
+.forgelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.forgelist>div{background:#f5f7f5;border-radius:7px;padding:10px;color:#3c5363;line-height:1.7;font-size:14px}
+.forgelist strong{display:inline-block;border-radius:6px;margin:0 6px 3px 0;padding:1px 7px}
+.forgelist b{font-size:13px;color:#2d475a}
+.forgebook .miniontips{padding:6px 12px;border-left:3px solid #3e8578;background:#f3f8f5;border-radius:4px}
+@media(max-width:700px){.forgelist{grid-template-columns:1fr}.forgebar .focusline,.pierce{font-size:13px}.forgebar .forgemeta{gap:5px}.forgebar .forgemeta em{font-size:12px;padding:3px 6px}.forgebar .forgemeta b{font-size:12px}.forgebar .forgeopen{font-size:13px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="star" viewBox="0 0 22 22"><path fill="currentColor" d="M9 0h4v6h3v3h6v4h-6v3h-3v6H9v-6H6v-3H0V9h6V6h3z"/></symbol>
@@ -207,7 +228,7 @@ button,a,select{touch-action:manipulation}
 <div class="shell layout">
 <aside id="sidebar"><div class="progress"><div><b>冒险进度</b><span id="count"></span></div><div class="track"><i id="fill"></i></div><button id="powerNav" data-page="powers"><span>角色强化 ›</span><b data-score="base"></b></button><div class="track"><i class="powerfill"></i></div><small id="storage">进度保存在当前浏览器</small></div><div id="outline"></div>
 <div class="asidefoot">Terraria 1.4.4.9　·　灾厄 2.2.4<br>63 个模组　·　召唤师双栏版</div></aside>
-<main id="main" tabindex="-1"><div class="mobile"><select id="stageSelect" aria-label="选择主线阶段"></select><span id="mobilecount"></span></div><div id="pocket"><button id="copyURL" type="button">复制本页链接</button><a id="offline" download="灾厄召唤师攻略-从开荒到毕业.html" href="./index.html?v=reforge1">下载离线版</a><small id="pocketTip">进度保存在此浏览器。换设备可从「永久强化」页底部导出和导入。</small></div><div id="content"></div><button type="button" aria-label="回到阶段选择" title="返回顶部" id="rise" hidden>↑</button>
+<main id="main" tabindex="-1"><div class="mobile"><select id="stageSelect" aria-label="选择主线阶段"></select><span id="mobilecount"></span></div><div id="pocket"><button id="copyURL" type="button">复制本页链接</button><a id="offline" download="灾厄召唤师攻略-从开荒到毕业.html" href="./index.html?v=minion2">下载离线版</a><small id="pocketTip">进度保存在此浏览器。换设备可从「永久强化」页底部导出和导入。</small></div><div id="content"></div><button type="button" aria-label="回到阶段选择" title="返回顶部" id="rise" hidden>↑</button>
 <details class="about"><summary>版本、推荐原则与核对依据</summary>
 <p>按 Terraria 1.4.4.9、灾厄 2.2.4、虚空召唤 4.3、灾劫 1.1.8 和非官方灾厄鞭子 1.2.2 整理。这是非官方玩家攻略，装备图标来自 Terraria 和对应模组，相关权利归各自作者。</p>
 <p>以专家世界的常规进度安排主线。假定已启用 Antisocial 时装盔甲加成，副套和主套分开列。同源被动、冲刺与复活效果可能共用状态或冷却。配装按材料和战斗机制推荐，未做全模组实战伤害排名。若加入其他服务器，以服主配置为准。</p>
@@ -280,41 +301,105 @@ try{const saved=Number(localStorage.getItem(planKey));if([0,1,2].includes(saved)
 const dual=r=>r[0]==='饰品'||r[0]==='时装饰品';
 const guardRank='蠕虫围巾 混乱之脑 阿斯加德之庇护 极乐之庇护 阿斯加德之英勇 克苏鲁护盾 神之壁垒 冰冻护盾 神圣屏障 钨钢屏障生成仪 再生手环 庇护护符 宝光盾牌 神圣护符 归一心元石 化绵留香石 聚合之脑 治愈护符 云朵瓶 赫尔墨斯靴 幽灵靴 闪电靴 泰拉闪耀靴 天使之靴 灾劫之尖啸 灰烬灵核 天界指环 神谕卡组 神谕卡片『克己』 幻影卡片『贪婪』 饿鬼提灯 鲨牙项链 腐檀獠牙 猛爪手套 毛绒手套 磨制手套 灵魂浮雕 钨钢电池 伏打凝胶 矮人项链 凝胶充能电池 召唤师徽章 玷星之源 核子之源 幻魂神物 渎魂神物 斯塔提斯的祝福 斯塔提斯的诅咒 圣天誓盟'.split(' ');
 const rollOrder=r=>{const i=guardRank.indexOf(r[1]);return i<0?26:i};
-// A carried accessory keeps its roll when the next set has enough slots.
+
+const minionRoute=[[[{"护佑":4,"不屈":2,"锯齿":1,"险恶":3},{"护佑":5,"不屈":2,"锯齿":1,"焕生":1,"险恶":1},{"护佑":2,"不屈":1,"锯齿":2,"险恶":5}],"","钨钢控制器","先让钨钢仆从稳定打到目标。鲨牙项链已有穿甲。小怪掉血很快时，锯齿可以换险恶。","没救出哥布林工匠前直接穿现成装备。第一笔钱留给控制器，猛爪手套先不洗。"],[[{"护佑":3,"不屈":2,"锯齿":1,"尖刺":1,"险恶":3},{"护佑":4,"不屈":2,"锯齿":1,"尖刺":1,"焕生":1,"险恶":1},{"护佑":1,"不屈":1,"锯齿":2,"险恶":6}],"","颠茄灵杖","伏打凝胶多给一个仆从栏。先补满仆从，再让它们处理虫身或飞眼，自己留距离。","菌生蟹和邪恶 Boss 连战时，先留一件尖刺兼顾攻防。已有接近的词条就带着走。"],[[{"护佑":4,"不屈":2,"锯齿":1,"险恶":3},{"护佑":4,"装甲":1,"不屈":2,"锯齿":1,"险恶":2},{"护佑":2,"不屈":1,"锯齿":2,"险恶":5}],"","腐化吞噬者 / 疤痕撕裂者","按世界选主杖。腐化用蠕虫围巾，猩红换混乱之脑，替换时沿用同一个饰品词条。","暗影符文会改动召唤加成和栏位，靠仆从追击时先收起来。若已佩戴，卸下后按实际栏位重召。"],[[{"护佑":3,"装甲":1,"不屈":2,"锯齿":1,"险恶":3},{"护佑":4,"装甲":1,"不屈":2,"锯齿":1,"焕生":1,"险恶":1},{"护佑":1,"装甲":1,"不屈":1,"锯齿":1,"险恶":6}],"护佑","小鬼法杖","小鬼负责远程追击。蜂王冲刺或骷髅王回头时先换层，别追着补鞭。","天羽之翼能沿用多场，先给它护佑。容易在两次冲撞之间倒下时，先保住两件不屈。"],[[{"护佑":3,"装甲":1,"不屈":2,"锯齿":1,"尖刺":1,"险恶":2},{"护佑":4,"装甲":1,"不屈":2,"锯齿":1,"焕生":1,"险恶":1},{"护佑":1,"装甲":1,"不屈":1,"锯齿":2,"险恶":5}],"护佑","小鬼法杖","把嗫告篇帙放在平台中央，拉着史莱姆绕回来。哨兵不能洗前缀，钱留给主杖和矮人项链。","地牢里小伤频繁，护佑留着。换死灵骨髓杖后如果单次伤害偏低，再拿同一只怪比较锯齿。"],[[{"护佑":2,"装甲":1,"不屈":2,"锯齿":1,"险恶":4},{"护佑":3,"装甲":2,"不屈":2,"锯齿":1,"险恶":2},{"护佑":1,"装甲":1,"不屈":1,"锯齿":1,"险恶":6}],"护佑","永夜之眼","跑桥时保持仆从能追上墙。先试险恶，若眼球和嘴部的伤害数字差距大，分开比较。","史莱姆傀儡法杖用于补爆发。先洗永夜之眼，别为只用一场的鞭子花掉转困难模式的金币。"],[[{"护佑":3,"装甲":2,"不屈":2,"锯齿":1,"险恶":4},{"护佑":4,"装甲":2,"坚硬":1,"不屈":2,"锯齿":1,"险恶":2},{"护佑":1,"装甲":1,"不屈":1,"锯齿":2,"险恶":7}],"装甲","黑鹰遥控器","先确认背包有子弹。黑鹰断火就先补弹，换血红法杖时把同一目标当作对照。","刃杖本身有穿甲，先试「穿甲已够」。锯齿对同一敌人仍有稳定提升时再留。"],[[{"护佑":2,"装甲":2,"不屈":2,"锯齿":2,"险恶":4},{"护佑":3,"装甲":2,"坚硬":1,"不屈":2,"锯齿":1,"焕生":1,"险恶":2},{"护佑":1,"装甲":1,"不屈":1,"锯齿":2,"险恶":7}],"装甲","血红法杖","血蝙蝠追击时让自己专心躲冲刺。机械骷髅王先指定一只手，避免仆从分散。","用同一只手测锯齿。换到刃杖或目标防御已被削低时，再对比险恶。"],[[{"护佑":3,"装甲":2,"不屈":2,"锯齿":1,"险恶":4},{"护佑":4,"装甲":2,"坚硬":1,"不屈":2,"锯齿":1,"险恶":2},{"护佑":1,"装甲":1,"不屈":1,"锯齿":2,"险恶":7}],"装甲","代达罗斯守卫法杖","毁灭者多节穿场，把仆从和哨兵的火力集中在躯体反复经过的位置。","比较词条时固定打躯干，别把头部和探测怪一起算。探测怪打得太密，就把一件险恶换护佑。"],[[{"护佑":2,"装甲":2,"坚硬":1,"不屈":2,"锯齿":1,"险恶":4},{"护佑":3,"装甲":2,"坚硬":2,"不屈":2,"锯齿":1,"险恶":2},{"装甲":1,"坚硬":1,"不屈":1,"锯齿":1,"险恶":8}],"装甲","复仇之阳法杖","世纪之花二阶段优先绕场，仆从脱离目标时才回来标记。神圣符文保留给仆从命中触发。","经常被触手连撞就选生存。若问题只是被拉开距离，先缩短跑圈半径再花钱。"],[[{"护佑":2,"装甲":2,"坚硬":1,"不屈":2,"锯齿":1,"险恶":4},{"护佑":3,"装甲":2,"坚硬":2,"不屈":2,"锯齿":1,"险恶":2},{"装甲":1,"坚硬":1,"不屈":1,"锯齿":2,"险恶":7}],"装甲","苍华之庭","石巨人战先让仆从集中打一处。改用乌鸦或致命球时，观察它们实际能贴住目标多久。","做出阴森套、补满仆从后再比较词条。花后第一批灵气先给常穿的主套做奇迹。"],[[{"护佑":1,"装甲":2,"坚硬":2,"不屈":2,"锯齿":1,"险恶":4},{"护佑":2,"装甲":3,"坚硬":2,"不屈":2,"锯齿":1,"险恶":2},{"装甲":1,"坚硬":1,"不屈":1,"锯齿":1,"险恶":8}],"装甲","外星法杖","歌莉娅和公爵移动很快。外星仆从能跟上时，险恶更稳定。经常空打就先换更容易命中的仆从。","改用泰拉棱镜时也先试险恶。若连续吃到两次大伤害，保留不屈和坚硬，先别牺牲主甲防御。"],[[{"护佑":1,"装甲":2,"坚硬":2,"不屈":2,"锯齿":1,"险恶":4},{"护佑":2,"装甲":2,"坚硬":3,"不屈":2,"锯齿":1,"险恶":2},{"装甲":1,"坚硬":1,"不屈":1,"锯齿":1,"险恶":8}],"装甲","星尘之龙法杖","先用星尘龙集火单个眼睛，天界柱清群怪可以换星尘细胞。末世星史莱姆支线拿到星辉水母后再单独测试。","固定龙的召唤栏数再比较。龙已经很长时先加险恶，别把多召一次的收益算到前缀里。"],[[{"装甲":2,"坚硬":3,"不屈":2,"锯齿":2,"险恶":5},{"护佑":1,"装甲":3,"坚硬":4,"不屈":2,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":1,"锯齿":2,"险恶":9}],"坚硬","塞拉斯蒂娅之军","翼靴进入独立栏。塞拉斯蒂娅之军持续追击，战术瘟疫引擎记得带弹药。","打守卫时先指定同一个目标。月后每件锯齿有 3 点穿甲，若已有破甲手段就先试险恶。"],[[{"装甲":2,"坚硬":4,"不屈":2,"锯齿":1,"险恶":5},{"装甲":3,"坚硬":4,"不屈":3,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":1,"锯齿":1,"险恶":10}],"坚硬","塞拉斯蒂娅之军","普罗维登斯换阶段时不要追着挥鞭。等她恢复正常受击，再看仆从能否稳定命中。","若一轮弹幕就打空血条，先选生存。神圣屏障有冷却，不要把每次受击都按有屏障来算。"],[[{"装甲":2,"坚硬":3,"不屈":2,"锯齿":2,"险恶":5},{"护佑":1,"装甲":3,"坚硬":4,"不屈":2,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":1,"锯齿":2,"险恶":9}],"坚硬","葱茏之锋","风暴编织者要看能打到的部位。换星环召唤杖或龙血弃族时，再比较单次命中。","渎魂神物带来的额外召唤物也会参与战斗。试伤时两套都戴着它，避免把更换阵容的影响算成穿甲收益。"],[[{"装甲":1,"坚硬":4,"不屈":3,"锯齿":1,"险恶":5},{"装甲":2,"坚硬":4,"不屈":4,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":2,"锯齿":1,"险恶":9}],"坚硬","幽花之主","神吞折返时优先避开头部，让幽花和天狼星接着追。硬接头撞的风险不能靠几个词条抵消。","冰冻护盾和灾劫之尖啸已有防御收益。若常差一点血被补刀，先加不屈，别把所有饰品都洗坚硬。"],[[{"装甲":1,"坚硬":3,"不屈":3,"锯齿":2,"险恶":5},{"装甲":2,"坚硬":4,"不屈":3,"锯齿":1,"险恶":4},{"坚硬":2,"不屈":1,"锯齿":2,"险恶":9}],"坚硬","灭兆渡鸦杖","犽戎连续冲刺时让渡鸦追。拿到核子之源后先核对仆从上限，再决定是否补回一栏。","把两件旧饰品合成核子之源会腾出一格。先补完阵容，再把多余的生存词条调回险恶。"],[[{"装甲":2,"坚硬":3,"不屈":2,"锯齿":2,"险恶":5},{"护佑":1,"装甲":2,"坚硬":4,"不屈":3,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":1,"锯齿":2,"险恶":9}],"坚硬","巨龙七星灯","星流巨械需要切换集火目标。用巨龙持续追一台，切目标时再标记，别盲目堆挥鞭速度。","化绵留香石的护盾需要空档恢复。若两轮弹幕之间回不满，保留不屈，在同一台机体上比较穿甲。"],[[{"装甲":2,"坚硬":3,"不屈":3,"锯齿":1,"险恶":5},{"装甲":3,"坚硬":4,"不屈":3,"锯齿":1,"险恶":3},{"坚硬":2,"不屈":2,"锯齿":1,"险恶":9}],"坚硬","归虚之灵","至尊女巫的弹幕期先保走位。用归虚之灵持续追击，在相同可受伤阶段比较伤害。","弹幕间有时间回血时，可把一件险恶换焕生试试。若常被一击打倒，优先加不屈。"],[[{"坚硬":3,"不屈":2,"锯齿":2,"险恶":7},{"装甲":2,"坚硬":4,"不屈":3,"锯齿":1,"险恶":4},{"坚硬":1,"不屈":1,"锯齿":2,"险恶":10}],"险恶","归虚之灵 / 光阴流时伞","先固定归虚之灵、光阴流时伞和源生寒晶的栏位。用召唤师协会保存后，换方案也用同一队。","Boss Rush 或附属终局战先用均衡。固定仆从阵容，比较两件锯齿和两件险恶，别把圣天誓盟的主动爆发算进常驻伤害。"]];
+const effectBook={
+ '险恶':['fhurt','伤害 +4%','仆从伤害的常用选择。对低防目标或穿甲已经够用时优先。'],
+ '锯齿':['fpen','伤害 +2%，另加护甲穿透','肉山前穿甲 +1，困难模式 +2，月后 +3。目标还有防御时再比较，仆从单次伤害较低时尤其值得试。'],
+ '护佑':['fguard','防御 +4','开荒时防御低，常被小怪或小弹幕连续碰到就优先留。'],
+ '装甲':['fguard','防御 +2，减伤 +1.5%','既挨小弹幕又会吃冲撞时，平衡两种防护。'],
+ '坚硬':['fguard','减伤 +3%','针对大额伤害。已堆较多减伤时，再加一件的实际收益会下降。'],
+ '不屈':['flife','最大生命 +20','看剩余血量是否够承受下一击。两件能增加 40 点生命上限。'],
+ '尖刺':['fhurt','伤害 +2%，防御 +2','过渡装洗到就留。两件合起来的基础加成等于一件护佑加一件险恶。'],
+ '焕生':['flife','持续恢复生命','适合两轮攻击间有喘息时间的长战。短时间内就会被打倒时，优先不屈。']
+};
+const offKey=planKey+'-penetration';
+let noPierce=new Set();
+try{const saved=JSON.parse(localStorage.getItem(offKey));if(Array.isArray(saved))noPierce=new Set(saved.filter(x=>Number.isInteger(x)&&!!D[x]))}catch{}
+const remap=(word,i)=>word==='锯齿'&&noPierce.has(i)?'险恶':word;
+const prefixEffect=(word,i)=>word==='锯齿'?'伤害 +2%，穿甲 +'+(D[i].era+1):effectBook[word][1];
 const forgeSets=planNames.map((_,choice)=>{
  let prev=new Map();
- return D.map(d=>{
-  const total=d.items.filter(dual),count=[[6,7,6],[8,10,11],[2,2,2]][choice][d.era];
-  const weight=r=>prev.has(r[6])?(prev.get(r[6])==='护佑'?-100:100):0;
-  total.sort((a,b)=>weight(a)-weight(b)+rollOrder(a)-rollOrder(b));
-  const picks=new Map(total.map((r,j)=>[r[6],j<count?'护佑':'险恶']));
+ return D.map((d,i)=>{
+  const [schemes,fly]=minionRoute[i],left={...schemes[choice]},picks=new Map();
+  const acc=d.items.filter(dual).sort((a,b)=>rollOrder(a)-rollOrder(b));
+  const assign=(r,k)=>{if(left[k]>0){picks.set(r[6],k);left[k]--}};
+  // Keep rolls on retained items, spending only the remaining counts on incoming pieces.
+  for(const r of acc)assign(r,prev.get(r[6]));
+  for(const r of acc)if(!picks.has(r[6]))assign(r,['坚硬','装甲','护佑','不屈','焕生','尖刺','锯齿','险恶'].find(k=>left[k]>0));
   prev=picks;
-  return {picks,count,other:total.length-count,wing:choice===1||choice===0&&d.era===0?'护佑':'险恶'};
+  const wing=fly?[fly,i<6?'护佑':i<13?'装甲':'坚硬','险恶'][choice]:'';
+  return {picks,wing};
  });
 });
+const slotChoice=(i,kind,id)=>{
+ const set=forgeSets[plan][i];
+ if(kind==='翅膀')return set.wing;
+ if(kind!=='特化')return remap(set.picks.get(id),i);
+ if(id==='van:BrainOfConfusion')return remap(set.picks.get('van:WormScarf')||(i<6?'护佑':'装甲'),i);
+ return '险恶';
+};
+function pickTotals(i,fly=false){
+ const set=forgeSets[plan][i],counts={};
+ for(const raw of set.picks.values()){
+  const word=remap(raw,i);
+  counts[word]=(counts[word]||0)+1;
+ }
+ if(fly&&set.wing)counts[set.wing]=(counts[set.wing]||0)+1;
+ return counts;
+}
+function valueLine(i){
+ const c=pickTotals(i,true),num=w=>c[w]||0;
+ const stats=[['伤害',4*num('险恶')+2*(num('锯齿')+num('尖刺')),'%'],['穿甲',(D[i].era+1)*num('锯齿'),''],['防御',4*num('护佑')+2*(num('装甲')+num('尖刺')),''],['减伤',3*num('坚硬')+1.5*num('装甲'),'%'],['生命上限',20*num('不屈'),'']];
+ const parts=stats.filter(x=>x[1]).map(([k,v,z])=>k+' +'+v+z);
+ if(c.焕生)parts.push('焕生 × '+c.焕生);
+ return parts.join('　');
+}
+function accNote(kind,id,i){
+ if(kind==='翅膀')return '独立翼栏，双栏件数以外另算。';
+ if(kind==='特化'){
+   if(id==='CalamityEntropy:ShadowRune')return '仅供试配。暗影符文改变召唤加成，自动追击套默认不戴。';
+   if(id==='van:BrainOfConfusion')return '猩红世界替代蠕虫围巾，沿用原位词条，件数不增加。';
+   return '替换一格时沿用原词条，双栏总数不变。';
+ }
+ if(/:(FeralClaws|FlinxFurMitten|GelatinousGlove)$/.test(id))return '手套用于偶尔标记。已有增伤词条就先用，低频挥鞭不用追暴力。';
+ if(id.endsWith(':GreedCard'))return '贪婪卡在 10 个召唤栏时吃满自身伤害加成，先核对栏位。';
+ if(id.endsWith(':AshesCore'))return '额外召唤栏常用，鞭击触发的火球只算额外收益。';
+ if(id.endsWith(':SharkToothNecklace'))return '项链已有穿甲，若目标防御抵完，锯齿可换险恶。';
+ if(id.endsWith(':AngelicAlliance'))return '比较常驻伤害时先不按饰品能力键。';
+ if(id.endsWith(':WormScarf')||id.endsWith(':Affliction'))return '本身已有减伤。连续两次受击倒下时，留一件不屈比较。';
+ if(id.endsWith(':Nucleogenesis'))return '合并旧饰品后检查栏位并补召仆从，再比较伤害。';
+ if(id.endsWith(':HolyMantle'))return '屏障冷却期间也要能躲过下一轮攻击。';
+ if(i&&forgeSets[plan][i-1].picks.has(id)&&remap(forgeSets[plan][i-1].picks.get(id),i-1)===remap(forgeSets[plan][i].picks.get(id),i))return '沿用上一阶段的词条即可。';
+ return kind==='时装饰品'?'时装饰品已计入双栏，同类词条可以互换。':'按整套件数搭配，和时装栏对调也可以。';
+}
 function rollInfo(r,i=state.i){
  const [kind,name,,,,,id]=r,set=forgeSets[plan][i];
  if(dual(r)||kind==='翅膀'||kind==='特化'){
-  const a=kind==='翅膀'?set.wing:kind==='特化'?(plan===1||name==='混乱之脑'?'护佑':'险恶'):set.picks.get(id);
-  const note=kind==='特化'?'替换时优先沿用被换下那件的词条。':kind==='翅膀'?'独立翼栏，另计 1 件。':kind==='时装饰品'?'已计入双栏，时装位也吃词条。':'已计入双栏。';
-  return [a,a==='护佑'?'fguard':'fhurt',(a==='护佑'?'+4 防御':'伤害 +4%')+' · '+note];
+  const a=slotChoice(i,kind,id);
+  return [a,effectBook[a][0],prefixEffect(a,i)+' · '+accNote(kind,id,i)];
  }
  if(kind.includes('甲')){
   const coat=id==='van:FlinxFurCoat',late=i>=17,bloom=i>=10;
   const normal=late?'神铸':bloom?'奇迹':'再生';
   let slots=[normal,normal,normal];
   if(plan===1&&i>=6&&!late)slots=['再生','守护','再生'];
-  if(plan===2&&bloom&&kind!=='时装甲')slots[0]='鲁莽';
+  if(plan===2&&bloom&&!late&&kind!=='时装甲')slots[0]='鲁莽';
+  if(i===20){
+   if(plan===2)slots=['末日','末日','末日'];
+   else if(kind!=='时装甲')slots=[plan===1?'神铸':'末日','屹立不倒','神铸'];
+   else if(plan===0)slots=['末日','神铸','神铸'];
+  }
   const same=new Set(slots).size===1;
-  const title=coat?'外套 · 再生':same?'三件 · '+normal:'分件赋词';
+  const title=coat?'外套 · 再生':same?'三件 · '+slots[0]:'分件赋词';
   const desc=coat?'只给外套赋词。':slots.map((a,n)=>['头','胸','腿'][n]+' · '+a).join('　');
-  const note=slots[0]==='鲁莽'?'只改主套头部，挨打太痛就换回'+normal+'。':i<6?'生命水晶先用来升满 400 血，有富余再做。':slots[1]==='守护'?'没有海龟壳时胸甲也用再生。':late?'宇宙锭优先做装备，材料不足先沿用奇迹。':bloom?'打完世纪之花再去地牢刷灵气。':'只有一件时先给常穿的胸甲。';
-  return [title,'farmor',desc,coat?'再生':same?normal:slots[0]+' / '+slots[1],note];
+  const note=i===20?(slots.includes('屹立不倒')?'复活效果只取一件。备选甲换下主套时，把这件词条一起转过去。':plan===2?'先把常穿主甲换成末日。材料不够沿用神铸，频繁倒下就给一件主甲换屹立不倒。':'时装套不重复堆复活，先保留已有神铸。'):slots[0]==='鲁莽'?'只改主套头部，挨打太痛就换回'+normal+'。':i<6?'生命水晶先用来升满 400 血，有富余再做。':slots[1]==='守护'?'没有海龟壳时胸甲也用再生。':late?'宇宙锭优先做装备，材料不足先沿用奇迹。':bloom?'打完世纪之花再去地牢刷灵气。':'只有一件时先给常穿的胸甲。';
+  return [title,'farmor',desc,coat?'再生':same?slots[0]:slots.includes('屹立不倒')?'含屹立不倒':slots[0]+' / '+slots[1],note];
  }
  if(id==='CalamityEntropy:Ratziel')return ['不可重铸','fnone','自带限制，直接使用即可。'];
  if(/:(Smolstar|AergianTechnistaff|HorizonssKey)$/.test(id))return ['恶魔','fblade','基础击退为 0，跳过会改变击退的「无情」。'];
- if(kind.endsWith('鞭'))return ['传奇','fblade','兼顾伤害、挥速和范围。过渡鞭有加速或增伤即可。'];
- return ['无情','fblade',kind.includes('哨兵')?'提升哨兵伤害，放置速度排在后面。':kind==='爆发'?'优先提高单次伤害。':'优先仆从伤害，已有「神话」可先用。'];
+ if(kind.endsWith('鞭'))return ['传奇','fblade','低频补标记，最后再洗。已有正收益可留，先给常驻仆从做词条。'];
+ return ['无情','fblade',kind.includes('哨兵')?'提升哨兵伤害，放置速度排在后面。':kind==='爆发'?'优先提高单次伤害。':kind==='主武器'?'本阶段优先重铸。稳定追击时优先看仆从伤害。':'备选杖按出场次数再洗，已有「神话」可先用。'];
 }
 function rollBox(r,i=state.i,lead=''){
  const [word,style,why,,extra]=rollInfo(r,i);
@@ -327,23 +412,44 @@ function sideRoll(at,img){
  return rollBox(a,at,esc(a[1]));
 }
 function slotRoll(r){const [a,c,,short]=rollInfo(r);return '<em class="'+c+'">'+(short||a)+'</em>'}
+
 function forgeBar(i){
- const {count,other,wing}=forgeSets[plan][i],w=D[i].items.some(r=>r[0]==='翅膀');
- const line=[i<6?'先把生命升到 400，再用多余的生命水晶做「再生」。':'主力召唤武器先洗，过渡装有正收益就留。','练走位时多留护佑，能稳定躲过连招再换险恶。','留两件护佑，其余堆伤害。若经常倒在转阶段，先换回均衡。'][plan];
- return '<div class="forgebar" id="rolls"><div class="forgehead"><strong>重铸词条</strong><div role="group" aria-label="选择词条方案" class="forgeplans">'+planNames.map((x,j)=>'<button aria-pressed="'+(plan===j)+'" data-plan="'+j+'">'+x+'</button>').join('')+'</div><button class="forgeopen" data-forge="forge">重铸与配方 ↗</button></div>'+
- '<div class="forgemeta" aria-live="polite">双栏 '+(count+other)+' 件 <em class="fguard">护佑 × '+count+'</em><em class="fhurt">险恶 × '+other+'</em>'+(w?'<span>另加翅膀 · '+wing+'</span>':'')+'</div><div class="forgenote">'+line+' 同一套里护佑和险恶可对调，凑够件数即可。</div></div>';
+ const [, ,lead,note,extra]=minionRoute[i],{picks,wing}=forgeSets[plan][i],counts=pickTotals(i);
+ const badges=Object.keys(effectBook).filter(k=>counts[k]).map(w=>'<em class="'+effectBook[w][0]+'" title="'+prefixEffect(w,i)+'">'+w+' × '+counts[w]+'</em>').join('');
+ const kept=noPierce.has(i),j=minionRoute[i][0][plan].锯齿;
+ const tip=['先洗常用仆从杖，再洗长期佩戴的饰品。','先活过下一轮攻击，召唤物才能继续打。','走位稳定后提高常驻伤害，鞭子只在安全时补标记。'][plan];
+ return '<div class="forgebar" id="rolls"><div class="forgehead"><strong>仆从自动输出</strong><div role="group" aria-label="选择词条方案" class="forgeplans">'+planNames.map((x,j)=>'<button aria-pressed="'+(plan===j)+'" data-plan="'+j+'">'+x+'</button>').join('')+'</div><button class="forgeopen" data-forge="forge">词条与配方 ↗</button></div>'+
+ '<div class="forgemeta" aria-live="polite"><b>双栏 '+picks.size+' 件</b>'+badges+'</div>'+
+ (wing?'<div class="flyhint">独立翅膀另加 <b>'+wing+'</b> · '+prefixEffect(wing,i)+'</div>':'')+
+ '<div class="focusline"><b>优先洗 · '+esc(lead)+'</b><div>'+esc(note)+'</div></div>'+
+ '<button role="switch" class="pierce" aria-checked="'+kept+'" data-pierce="1"><i aria-hidden="true"></i><span>穿甲已够，'+j+' 件锯齿换险恶</span></button>'+
+ '<details class="rollsum"><summary>查看词条合计和换装建议</summary>'+
+ '<div class="bonusline"><b>'+(wing?'含独立翅膀':'双栏合计')+'</b><br>'+valueLine(i)+'</div>'+
+ '<p>以上只加总饰品前缀。装备本体、护甲词条和药水另算。减伤按面板相加，实际收益递减。</p>'+
+ '<p>'+tip+' '+esc(extra)+'</p><p>同一套内可以对调词条。'+(kept?'此阶段已把锯齿换成险恶，伤害加成多 '+2*j+' 个百分点，穿甲少 '+j*(D[i].era+1)+' 点。':'若目标防御已被其他来源抵掉，打开上方开关，再看每格建议。')+'</p></details></div>';
+}
+function refreshRolls(switching){
+ const box=$('#rolls'),anchor=switching?box.querySelector('[data-pierce]'):box;
+ const spot=anchor.getBoundingClientRect().top,open=box.querySelector('details').open;
+ $('#content').innerHTML=main();displayProgress();
+ $('#rolls details').open=open;
+ const control=$(switching?'[data-pierce]':'[data-plan="'+plan+'"]');
+ control.focus({preventScroll:true});
+ const diff=(switching?control:$('#rolls')).getBoundingClientRect().top-spot;
+ if(Math.abs(diff)>1)window.scrollBy(0,diff);
 }
 function setPlan(n){
  if(![0,1,2].includes(n)||plan===n)return;
  plan=n;
  try{localStorage.setItem(planKey,String(n))}catch{}
- const spot=$('#rolls').getBoundingClientRect().top;
- $('#content').innerHTML=main();displayProgress();
- const b=$('[data-plan="'+n+'"]');b.focus({preventScroll:true});
- const offset=$('#rolls').getBoundingClientRect().top-spot;
- if(Math.abs(offset)>1)window.scrollBy(0,offset);
+ refreshRolls(false);
 }
-
+function swapPierce(){
+ const i=state.i;
+ if(noPierce.has(i))noPierce.delete(i);else noPierce.add(i);
+ try{localStorage.setItem(offKey,JSON.stringify([...noPierce]))}catch{}
+ refreshRolls(true);
+}
 function forgeBook(){
  const lines=[
  ['再生','符文石板','石块 ×10、生命水晶 ×1、铜锭 ×5','每秒回复 1 生命。前期先吃满生命水晶，缺铜锭可先空着。'],
@@ -351,14 +457,25 @@ function forgeBook(){
  ['奇迹','附魔卷轴','丝绸 ×5、灵气 ×1、神圣锭 ×5','伤害 +2%，该件防御 +5%，盔甲光照 +20%。花后兼顾攻防。'],
  ['鲁莽','附魔卷轴','丝绸 ×5、灵气 ×1、混乱精华 ×2','伤害 +5%，该件防御减半。只给一件低防部位试用，头盔防御高时改选腿甲。'],
  ['神铸','起源宝珠','起源之簇 ×5、玻璃 ×5、宇宙锭 ×1','伤害 +3%，伤害减免 +1%，该件防御 +8%。击败神明吞噬者后再做。'],
+ ['末日','赐福','龙魂碎片 ×1、湮灭余烬 ×1、星流棱晶 ×1','毕业输出。主要看伤害 +5% 和该件防御 +12%，不用为普通仆从另堆暴击。'],
+ ['屹立不倒','赐福','龙魂碎片 ×10、闪耀金羽 ×10、湮灭余烬 ×2、星流棱晶 ×2','毕业生存。该件防御 +15%，另有 2% 减伤和带冷却的复活机会。复活效果不叠加，主套挑一件即可。'],
  ['清刻之刃','回收工具','金锭或铂金锭 ×2、红玉 ×1','拿起刀右键背包里的旧护甲，取回词条物品，再移到新套装。']
  ];
  return '<section class="forgebook" id="forge"><h3>重铸词条怎么选</h3>'+
- '<p>先洗常用的仆从武器和主鞭，再洗能用好几场的饰品。击退哥布林军队后，在洞穴层解救哥布林工匠，找他选「重铸」。刚开荒还没见到工匠，先穿现有装备。</p>'+
- '<h4>双栏饰品和翅膀</h4><p>一件护佑加 4 防御，一件险恶加 4% 伤害。把两件险恶换成护佑，就多 8 防御、少 8 个百分点的伤害加成。加成按面板计算，实际战斗伤害还取决于其他装备和目标防御。</p>'+
- '<p>在 Antisocial 双栏配置下，常规栏和时装栏一起算。表中按专家的 10、12、14 件来分，独立翅膀另列，备选饰品不参与合计。格子少就先保命，额外格子按需要补险恶或护佑。词条跟着物品走，双栏互换也能沿用。</p>'+
- '<h4>仆从、哨兵和鞭子</h4><p>仆从杖和哨兵杖优先「无情」，把伤害留给召唤物。鞭子优先「传奇」。刃杖、艾姬娅智械之杖和视界之键的基础击退为零，选「恶魔」。嗫告篇帙不接受前缀。按 tModLoader 1.4.4 的词条规则搭配。</p>'+
- '<h4 id="stones">虚空召唤 · 护甲词条配方</h4><p>先把护甲卸到背包，鼠标拿起石板、卷轴或宝珠，再右键对应部件。主套和时装套逐件操作，先给常穿的那套。以下是单件用量，三件同词条就做三份。若配方找不到，检查「启用护甲词条」并用配方浏览器查材料。</p>'+
+
+ '<p>先洗常驻仆从武器，其次是能用好几场的饰品，最后才是鞭子。击退哥布林军队后，在洞穴层解救哥布林工匠并找他重铸。开荒还没见到工匠时先用现有装备。</p>'+
+ '<div class="miniontips"><p><b>主靠仆从，怎么切方案？</b> 默认均衡。经常倒在一轮攻击里选生存，能稳定躲过再试输出。三档都以仆从持续攻击为主，不要求贴身连续挥鞭。</p>'+
+ '<p>用召唤师协会保存阵容。换词条后按相同栏数重新召唤，在同一目标、同一阶段、同样增益下各打几轮。比较相同时间内的总伤害，别把换目标、无敌阶段或圣天誓盟爆发混进来。</p></div>'+
+ '<h4>饰品词条速查 · 灾厄 2.2.4</h4>'+
+ '<div class="forgelist">'+Object.entries(effectBook).map(([name,[style,bonus,t]])=>'<div><strong class="'+style+'">'+name+'</strong><b>'+bonus+'</b><div>'+t+'</div></div>').join('')+'</div>'+
+ '<p><b>锯齿要不要留？</b> 在阶段页切换「穿甲已够」可以对照两套推荐。每把一件锯齿换成险恶，伤害加成多 2 个百分点，同时失去该阶段的 1、2 或 3 点穿甲。穿甲只处理防御，无法抵消 Boss 的百分比减伤。目标的剩余防御很低时优先险恶。</p>'+
+ '<p><b>双栏怎么分？</b> 这里按 Antisocial 与独立翼栏配置，专家双栏共 10、12、14 件，另列翅膀。物品与词条的对应方便照着配，同样的词条总数可以对调。备选只替换一格。若实际格数少，先保留移动和召唤核心，缺生存撤险恶，缺伤害撤一件防御词条。</p>'+
+ '<p><b>省金币。</b>「更好的体验」里开启「可追溯重铸」后，可在同一件物品的重铸记录里选回获得过的前缀。只差一两件时，优先保留已有好词条。饰品的「坚硬」是减伤，护甲上的同名词条走另一套规则。</p>'+
+ '<h4>武器和附属模组怎么取舍</h4><p>仆从与哨兵通常选无情，已有神话可以先用。刃杖、艾姬娅智械之杖和视界之键基础击退为零，改选恶魔。嗫告篇帙不接受前缀。鞭子有传奇可留，平时只用来指定目标或补标记。</p>'+
+ '<p>暴力、狂野主要帮助挥鞭，近战攻速不会让一般仆从同步加速。只偶尔挥鞭时，遇到险恶就先留。迅捷可临时补走位。虚空召唤的沉重改变下落速度，注魔强化魔力，这两种都不作为常驻仆从的增伤词条。</p>'+
+ '<p>暗影符文会改变召唤伤害与栏位的关系，默认不装。灾厄饰品券可能出的「友善」召来的是特殊鸽子，不增加可分配给主力仆从的栏位。灾劫、旧神之猎和修普诺斯的武器按各自限制选前缀。打炼狱或附属终局 Boss，先用生存档熟悉走位。</p>'+
+ rowlinks([['灾厄饰品词条','https://calamitymod.wiki.gg/wiki/Modifiers'],['减伤换算','https://calamitymod.wiki.gg/wiki/Damage_reduction'],['特殊重铸券','https://calamitymod.wiki.gg/wiki/Tinkerer_Vouchers'],['鞭子与攻速','https://terraria.wiki.gg/wiki/Whips'],['时装栏效果','https://steamcommunity.com/sharedfiles/filedetails/?id=2564872136']])+
+ '<h4 id="stones">虚空召唤 · 护甲词条配方</h4><p>先把护甲卸到背包，鼠标拿起石板、卷轴或宝珠，再右键对应部件。主套和时装套逐件操作，先给常穿的那套。以下是单件用量，三件同词条就做三份。末日和屹立不倒要等星流巨械、犽戎和至尊女巫都打完再做。若配方找不到，检查「启用护甲词条」并用配方浏览器查材料。</p>'+
  '<div class="mix">'+lines.map(([a,b,c,d])=>'<div><b>'+a+' · '+b+'</b><div>'+c+'</div><small>'+d+'</small></div>').join('')+'</div>'+
  '<p>「唤灵」和「巫祝」各多 1 个召唤栏，但分别扣 15% 和 10% 伤害。只有补这一栏能多召一个关键仆从时，再用同一目标比较换装前后的伤害。</p>'+
  rowlinks([['灾厄召唤武器示例','https://calamitymod.wiki.gg/wiki/Sirius'],['虚空召唤图鉴','https://callofvoid.wiki/cn/']])+
@@ -638,7 +755,7 @@ function main(){
  stageShortcut(i,nearby)+
  '<section id="equip">'+heading('01','装备获取','勾选标记已获得，同名装备跨阶段同步')+
  group('仆从与额外攻击','首选优先，备选按敌人调整',['主武器','备选','爆发'])+
- group('鞭子与哨兵','先标记，再走位',['主鞭','副鞭','哨兵','副哨兵'])+
+ group('鞭子与哨兵','优先洗仆从，鞭子只在安全时补标记',['主鞭','副鞭','哨兵','副哨兵'])+
  group('双套装和翅膀','备选甲用于替换一套',['护甲','时装甲','翅膀','备选甲'])+
  group('正常饰品栏','先配主力召唤饰品',['饰品'])+group('时装饰品栏','与正常栏同时佩戴',['时装饰品'])+
  group('按需替换','替换现有装备，不多占一格',['特化'])+'</section>'+stagePowers(i,nearby)+
@@ -717,7 +834,7 @@ D.forEach((d,i)=>{
 });
 S.forEach((r,j)=>index.push([r[2],r[1]+'　'+r[3],norm(r),'side',r[0],'b'+j]));
 db.potions.concat(db.arena).forEach(r=>index.push([r[1],'战前准备',norm(r),'prep',0,db.potions.includes(r)?'buff':'ground']));
-[['永久加血','hp','沐血柑橘 奇迹之果 污浊云莓 圣佑草莓 生命水晶 生命果'],['实验室与密码破译器','lab','嘉登能源电池 解密 原型图'],['重铸词条 · 护佑和险恶怎么分','forge','护佑 护佑的 险恶 词缀 锻造 词条 前缀 时装饰品 重铸 哥布林工匠 无情 传奇 神话 恶魔 翅膀 召唤 武器'],['护甲词条与材料配方','stones','虚空召唤 石板 盔甲 重铸 词缀 赋词 头盔 胸甲 护腿 时装甲 再生 守护 清刻之刃 奇迹 神铸 鲁莽 唤灵 巫祝 附魔卷轴 起源宝珠'],['常用设置和词缀','config','按键 快捷键 时装栏']].forEach(([z,id,keywords])=>index.push([z,'战前准备',norm(z+keywords),'prep',0,id]));
+[['永久加血','hp','沐血柑橘 奇迹之果 污浊云莓 圣佑草莓 生命水晶 生命果'],['实验室与密码破译器','lab','嘉登能源电池 解密 原型图'],['重铸词条 · 仆从自动输出','forge','护佑 护佑的 险恶 锯齿 硬 坚硬 装甲 不屈 焕生 尖刺 穿甲 穿透 减伤 暴力 狂野 友善 可追溯重铸 时装饰品 Warding Jagged Menacing Dauntless Invigorating Armored Hard 词缀 锻造 词条 前缀 时装饰品 重铸 哥布林工匠 无情 传奇 神话 恶魔 翅膀 召唤 武器'],['护甲词条与材料配方','stones','虚空召唤 石板 盔甲 重铸 词缀 赋词 头盔 胸甲 护腿 时装甲 再生 守护 清刻之刃 奇迹 神铸 鲁莽 唤灵 巫祝 末日 屹立不倒 赐福 附魔卷轴 起源宝珠'],['常用设置和词缀','config','按键 快捷键 时装栏']].forEach(([z,id,keywords])=>index.push([z,'战前准备',norm(z+keywords),'prep',0,id]));
 index.push(['毕业配队与栏位试算','战前准备',norm('毕业配队 仆从栏 召唤栏 栏位试算 召唤师协会 一键召唤'), 'prep',0,'squad']);
 const input=$('#search'),results=$('#results');let hits=[];
 function clearSearch(){results.hidden=true;input.value=''}
@@ -735,6 +852,7 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.hit!==undefined)return showHit(+d.hit); if(d.cap){$('#cap').value=d.cap;$('#squadResult').innerHTML=suggest(+d.cap);return}
  if(powerClick(b,d))return;
+ if(d.pierce!==undefined)return swapPierce();
  if(d.plan!==undefined)return setPlan(Number(d.plan));
  if(d.forge){mode=d.forge==='rolls'?'route':'prep';clearSearch();return draw(d.forge)}
  if(d.page){mode=d.page;clearSearch();return draw()}

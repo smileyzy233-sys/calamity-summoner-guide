@@ -148,7 +148,38 @@ button,a,select{touch-action:manipulation}
 #rise{position:fixed;z-index:18;bottom:max(env(safe-area-inset-bottom),18px);right:14px;border-radius:50%;width:44px;height:44px;padding:0;box-shadow:0 2px 9px #132e4133;background:#172942;color:#ffdc8f;font-size:23px;border:1px solid #ffffff70}
 #rise[hidden],#pocket [hidden]{display:none}
 @media(max-width:920px){#pocket{margin:12px 0;gap:8px}#pocket small{min-width:100%;margin-top:1px}#pocket button,#pocket a{flex:1;text-align:center;white-space:nowrap;padding:8px 3px}.mobile select,#cap,.counter input,.search input,#search{font-size:16px}.tick,.counter button{min-height:32px;min-width:32px}input[type=search]::placeholder{font-size:13px}.slot img{object-fit:contain}main{padding-bottom:45px}.materials button{min-height:45px}}
-@media print{#pocket,#rise{display:none}}</style></head><body>
+@media print{#pocket,#rise{display:none}}
+/* 词条速查 */
+.forgebar{border:1px solid #c9dcd3;border-radius:12px;background:linear-gradient(115deg,#f2f8f3,#fcfcf6);padding:12px 14px;margin:12px 0}
+.forgebar .forgehead,.forgemeta,.roll,.forgeplans{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.forgebar .forgehead{justify-content:space-between;gap:10px}
+.forgebar strong,.forgebook h3{color:#145c51}
+.forgeplans{padding:3px;background:#deeae3;border-radius:9px;gap:2px}
+.forgeplans button{border-radius:7px;font-weight:600;color:#405d57;font-size:14px;min-height:34px;padding:4px 14px}
+.forgeplans button[aria-pressed=true]{color:white;background:#135d51;box-shadow:0 1px 2px #112e2230}
+.forgemeta{font-size:14px;margin-top:9px}
+.forgebar .forgenote{font-size:13px;line-height:1.6;color:#445c61;margin-top:7px}
+.forgeopen{font-size:13px;font-weight:600;color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
+.roll{grid-column:1/-1;margin-top:8px;font-size:13px;line-height:1.6;color:#455b68}
+.roll em,.forgemeta em,.rack .slot em{display:inline-block;font-style:normal;font-size:13px;line-height:1.5;font-weight:650;border-radius:6px;padding:2px 8px;letter-spacing:.02em;white-space:nowrap}
+.rack .slot em{font-size:12px;margin-top:auto;padding:1px 6px}
+.rack .slot{justify-content:flex-start}
+.fguard{background:#e0edf8;color:#214e80}.fhurt{background:#fbe4da;color:#953818}.fblade{color:#805619;background:#fbefd1}.farmor{background:#e9e6f6;color:#574692}.fnone{background:#e9eef1;color:#475961}
+.forgebook{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--edge);border-radius:12px}
+.forgebook p{font-size:14px;margin:8px 0;line-height:1.8}
+.forgebook h3{font-size:17px}.forgebook h4{font-size:15px;margin:14px 0 5px}
+.forgebook .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.forgebook .mix>div{background:#f6f6fb;padding:10px;border-radius:7px;font-size:14px}
+.forgebook .mix small{display:block;color:#465968;font-size:13px;margin:3px 0 0}
+.forgebook .mix b{color:#5c4986}.forgebook .refs{margin:8px 0}
+@media(max-width:660px){.forgebar{padding:11px}.forgebook{padding:12px}.forgebook .mix{grid-template-columns:1fr}.roll{margin-top:4px;gap:5px}.forgebar .forgehead{gap:7px}.forgemeta{font-size:13px;gap:5px}.forgeplans{width:100%;flex-wrap:nowrap}.forgeplans button{min-height:36px;flex:1;padding:5px 0}.forgebar .forgenote{margin-top:6px}.forgehead .forgeopen{order:0}.forgehead .forgeplans{order:1}}
+
+@media(min-width:364px) and (max-width:740px){
+ .rack .strip:has(>.slot:nth-child(7)),.rack .strip:has(>.slot:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .rack .strip:has(>.slot:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.rack .slot em.farmor{white-space:normal;padding-inline:4px}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="star" viewBox="0 0 22 22"><path fill="currentColor" d="M9 0h4v6h3v3h6v4h-6v3h-3v6H9v-6H6v-3H0V9h6V6h3z"/></symbol>
 <symbol id="dusk" viewBox="0 0 420 190">
@@ -176,7 +207,7 @@ button,a,select{touch-action:manipulation}
 <div class="shell layout">
 <aside id="sidebar"><div class="progress"><div><b>冒险进度</b><span id="count"></span></div><div class="track"><i id="fill"></i></div><button id="powerNav" data-page="powers"><span>角色强化 ›</span><b data-score="base"></b></button><div class="track"><i class="powerfill"></i></div><small id="storage">进度保存在当前浏览器</small></div><div id="outline"></div>
 <div class="asidefoot">Terraria 1.4.4.9　·　灾厄 2.2.4<br>63 个模组　·　召唤师双栏版</div></aside>
-<main id="main" tabindex="-1"><div class="mobile"><select id="stageSelect" aria-label="选择主线阶段"></select><span id="mobilecount"></span></div><div id="pocket"><button id="copyURL" type="button">复制本页链接</button><a id="offline" download="灾厄召唤师攻略-从开荒到毕业.html" href="./index.html">下载离线版</a><small id="pocketTip">进度保存在此浏览器。换设备可从「永久强化」页底部导出和导入。</small></div><div id="content"></div><button type="button" aria-label="回到阶段选择" title="返回顶部" id="rise" hidden>↑</button>
+<main id="main" tabindex="-1"><div class="mobile"><select id="stageSelect" aria-label="选择主线阶段"></select><span id="mobilecount"></span></div><div id="pocket"><button id="copyURL" type="button">复制本页链接</button><a id="offline" download="灾厄召唤师攻略-从开荒到毕业.html" href="./index.html?v=reforge1">下载离线版</a><small id="pocketTip">进度保存在此浏览器。换设备可从「永久强化」页底部导出和导入。</small></div><div id="content"></div><button type="button" aria-label="回到阶段选择" title="返回顶部" id="rise" hidden>↑</button>
 <details class="about"><summary>版本、推荐原则与核对依据</summary>
 <p>按 Terraria 1.4.4.9、灾厄 2.2.4、虚空召唤 4.3、灾劫 1.1.8 和非官方灾厄鞭子 1.2.2 整理。这是非官方玩家攻略，装备图标来自 Terraria 和对应模组，相关权利归各自作者。</p>
 <p>以专家世界的常规进度安排主线。假定已启用 Antisocial 时装盔甲加成，副套和主套分开列。同源被动、冲刺与复活效果可能共用状态或冷却。配装按材料和战斗机制推荐，未做全模组实战伤害排名。若加入其他服务器，以服主配置为准。</p>
@@ -242,11 +273,103 @@ function suggest(n){
 document.addEventListener('input',e=>{if(e.target.id==='cap')$('#squadResult').innerHTML=suggest(+e.target.value)});
 function toggle(name,v){let a=state[name],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);persist();displayProgress()}
 function check(type,id,label){return '<button aria-pressed="'+known(type,id)+'" class="tick" aria-label="'+esc(label)+'" title="'+esc(label)+'" data-kind="'+type+'" data-check="'+esc(id)+'"><span>✓</span></button>'}
+
+const planKey=key+'-reforge',planNames=['均衡','生存','输出'];
+let plan=0;
+try{const saved=Number(localStorage.getItem(planKey));if([0,1,2].includes(saved))plan=saved}catch{}
+const dual=r=>r[0]==='饰品'||r[0]==='时装饰品';
+const guardRank='蠕虫围巾 混乱之脑 阿斯加德之庇护 极乐之庇护 阿斯加德之英勇 克苏鲁护盾 神之壁垒 冰冻护盾 神圣屏障 钨钢屏障生成仪 再生手环 庇护护符 宝光盾牌 神圣护符 归一心元石 化绵留香石 聚合之脑 治愈护符 云朵瓶 赫尔墨斯靴 幽灵靴 闪电靴 泰拉闪耀靴 天使之靴 灾劫之尖啸 灰烬灵核 天界指环 神谕卡组 神谕卡片『克己』 幻影卡片『贪婪』 饿鬼提灯 鲨牙项链 腐檀獠牙 猛爪手套 毛绒手套 磨制手套 灵魂浮雕 钨钢电池 伏打凝胶 矮人项链 凝胶充能电池 召唤师徽章 玷星之源 核子之源 幻魂神物 渎魂神物 斯塔提斯的祝福 斯塔提斯的诅咒 圣天誓盟'.split(' ');
+const rollOrder=r=>{const i=guardRank.indexOf(r[1]);return i<0?26:i};
+// A carried accessory keeps its roll when the next set has enough slots.
+const forgeSets=planNames.map((_,choice)=>{
+ let prev=new Map();
+ return D.map(d=>{
+  const total=d.items.filter(dual),count=[[6,7,6],[8,10,11],[2,2,2]][choice][d.era];
+  const weight=r=>prev.has(r[6])?(prev.get(r[6])==='护佑'?-100:100):0;
+  total.sort((a,b)=>weight(a)-weight(b)+rollOrder(a)-rollOrder(b));
+  const picks=new Map(total.map((r,j)=>[r[6],j<count?'护佑':'险恶']));
+  prev=picks;
+  return {picks,count,other:total.length-count,wing:choice===1||choice===0&&d.era===0?'护佑':'险恶'};
+ });
+});
+function rollInfo(r,i=state.i){
+ const [kind,name,,,,,id]=r,set=forgeSets[plan][i];
+ if(dual(r)||kind==='翅膀'||kind==='特化'){
+  const a=kind==='翅膀'?set.wing:kind==='特化'?(plan===1||name==='混乱之脑'?'护佑':'险恶'):set.picks.get(id);
+  const note=kind==='特化'?'替换时优先沿用被换下那件的词条。':kind==='翅膀'?'独立翼栏，另计 1 件。':kind==='时装饰品'?'已计入双栏，时装位也吃词条。':'已计入双栏。';
+  return [a,a==='护佑'?'fguard':'fhurt',(a==='护佑'?'+4 防御':'伤害 +4%')+' · '+note];
+ }
+ if(kind.includes('甲')){
+  const coat=id==='van:FlinxFurCoat',late=i>=17,bloom=i>=10;
+  const normal=late?'神铸':bloom?'奇迹':'再生';
+  let slots=[normal,normal,normal];
+  if(plan===1&&i>=6&&!late)slots=['再生','守护','再生'];
+  if(plan===2&&bloom&&kind!=='时装甲')slots[0]='鲁莽';
+  const same=new Set(slots).size===1;
+  const title=coat?'外套 · 再生':same?'三件 · '+normal:'分件赋词';
+  const desc=coat?'只给外套赋词。':slots.map((a,n)=>['头','胸','腿'][n]+' · '+a).join('　');
+  const note=slots[0]==='鲁莽'?'只改主套头部，挨打太痛就换回'+normal+'。':i<6?'生命水晶先用来升满 400 血，有富余再做。':slots[1]==='守护'?'没有海龟壳时胸甲也用再生。':late?'宇宙锭优先做装备，材料不足先沿用奇迹。':bloom?'打完世纪之花再去地牢刷灵气。':'只有一件时先给常穿的胸甲。';
+  return [title,'farmor',desc,coat?'再生':same?normal:slots[0]+' / '+slots[1],note];
+ }
+ if(id==='CalamityEntropy:Ratziel')return ['不可重铸','fnone','自带限制，直接使用即可。'];
+ if(/:(Smolstar|AergianTechnistaff|HorizonssKey)$/.test(id))return ['恶魔','fblade','基础击退为 0，跳过会改变击退的「无情」。'];
+ if(kind.endsWith('鞭'))return ['传奇','fblade','兼顾伤害、挥速和范围。过渡鞭有加速或增伤即可。'];
+ return ['无情','fblade',kind.includes('哨兵')?'提升哨兵伤害，放置速度排在后面。':kind==='爆发'?'优先提高单次伤害。':'优先仆从伤害，已有「神话」可先用。'];
+}
+function rollBox(r,i=state.i,lead=''){
+ const [word,style,why,,extra]=rollInfo(r,i);
+ return '<div class="roll">'+lead+'<em class="'+style+'">'+word+'</em><span>'+why+'</span>'+(extra?'<span>'+extra+'</span><button class="forgeopen" data-forge="stones">赋词配方 ↗</button>':'')+'</div>';
+}
+function sideRoll(at,img){
+ const a=D[at].items.find(r=>r[6]===img);
+ if(!a)return '';
+ if(img==='CalamityEntropy:AmuletOfHealing')return D[at].items.filter(r=>/治愈护符|庇护护符/.test(r[1])).map(r=>rollBox(r,at,esc(r[1]))).join('');
+ return rollBox(a,at,esc(a[1]));
+}
+function slotRoll(r){const [a,c,,short]=rollInfo(r);return '<em class="'+c+'">'+(short||a)+'</em>'}
+function forgeBar(i){
+ const {count,other,wing}=forgeSets[plan][i],w=D[i].items.some(r=>r[0]==='翅膀');
+ const line=[i<6?'先把生命升到 400，再用多余的生命水晶做「再生」。':'主力召唤武器先洗，过渡装有正收益就留。','练走位时多留护佑，能稳定躲过连招再换险恶。','留两件护佑，其余堆伤害。若经常倒在转阶段，先换回均衡。'][plan];
+ return '<div class="forgebar" id="rolls"><div class="forgehead"><strong>重铸词条</strong><div role="group" aria-label="选择词条方案" class="forgeplans">'+planNames.map((x,j)=>'<button aria-pressed="'+(plan===j)+'" data-plan="'+j+'">'+x+'</button>').join('')+'</div><button class="forgeopen" data-forge="forge">重铸与配方 ↗</button></div>'+
+ '<div class="forgemeta" aria-live="polite">双栏 '+(count+other)+' 件 <em class="fguard">护佑 × '+count+'</em><em class="fhurt">险恶 × '+other+'</em>'+(w?'<span>另加翅膀 · '+wing+'</span>':'')+'</div><div class="forgenote">'+line+' 同一套里护佑和险恶可对调，凑够件数即可。</div></div>';
+}
+function setPlan(n){
+ if(![0,1,2].includes(n)||plan===n)return;
+ plan=n;
+ try{localStorage.setItem(planKey,String(n))}catch{}
+ const spot=$('#rolls').getBoundingClientRect().top;
+ $('#content').innerHTML=main();displayProgress();
+ const b=$('[data-plan="'+n+'"]');b.focus({preventScroll:true});
+ const offset=$('#rolls').getBoundingClientRect().top-spot;
+ if(Math.abs(offset)>1)window.scrollBy(0,offset);
+}
+
+function forgeBook(){
+ const lines=[
+ ['再生','符文石板','石块 ×10、生命水晶 ×1、铜锭 ×5','每秒回复 1 生命。前期先吃满生命水晶，缺铜锭可先空着。'],
+ ['守护','符文石板','石块 ×10、铁锭或铅锭 ×5、海龟壳 ×1','该件防御 +15%。困难模式在丛林刷巨型陆龟，优先给高防胸甲。'],
+ ['奇迹','附魔卷轴','丝绸 ×5、灵气 ×1、神圣锭 ×5','伤害 +2%，该件防御 +5%，盔甲光照 +20%。花后兼顾攻防。'],
+ ['鲁莽','附魔卷轴','丝绸 ×5、灵气 ×1、混乱精华 ×2','伤害 +5%，该件防御减半。只给一件低防部位试用，头盔防御高时改选腿甲。'],
+ ['神铸','起源宝珠','起源之簇 ×5、玻璃 ×5、宇宙锭 ×1','伤害 +3%，伤害减免 +1%，该件防御 +8%。击败神明吞噬者后再做。'],
+ ['清刻之刃','回收工具','金锭或铂金锭 ×2、红玉 ×1','拿起刀右键背包里的旧护甲，取回词条物品，再移到新套装。']
+ ];
+ return '<section class="forgebook" id="forge"><h3>重铸词条怎么选</h3>'+
+ '<p>先洗常用的仆从武器和主鞭，再洗能用好几场的饰品。击退哥布林军队后，在洞穴层解救哥布林工匠，找他选「重铸」。刚开荒还没见到工匠，先穿现有装备。</p>'+
+ '<h4>双栏饰品和翅膀</h4><p>一件护佑加 4 防御，一件险恶加 4% 伤害。把两件险恶换成护佑，就多 8 防御、少 8 个百分点的伤害加成。加成按面板计算，实际战斗伤害还取决于其他装备和目标防御。</p>'+
+ '<p>在 Antisocial 双栏配置下，常规栏和时装栏一起算。表中按专家的 10、12、14 件来分，独立翅膀另列，备选饰品不参与合计。格子少就先保命，额外格子按需要补险恶或护佑。词条跟着物品走，双栏互换也能沿用。</p>'+
+ '<h4>仆从、哨兵和鞭子</h4><p>仆从杖和哨兵杖优先「无情」，把伤害留给召唤物。鞭子优先「传奇」。刃杖、艾姬娅智械之杖和视界之键的基础击退为零，选「恶魔」。嗫告篇帙不接受前缀。按 tModLoader 1.4.4 的词条规则搭配。</p>'+
+ '<h4 id="stones">虚空召唤 · 护甲词条配方</h4><p>先把护甲卸到背包，鼠标拿起石板、卷轴或宝珠，再右键对应部件。主套和时装套逐件操作，先给常穿的那套。以下是单件用量，三件同词条就做三份。若配方找不到，检查「启用护甲词条」并用配方浏览器查材料。</p>'+
+ '<div class="mix">'+lines.map(([a,b,c,d])=>'<div><b>'+a+' · '+b+'</b><div>'+c+'</div><small>'+d+'</small></div>').join('')+'</div>'+
+ '<p>「唤灵」和「巫祝」各多 1 个召唤栏，但分别扣 15% 和 10% 伤害。只有补这一栏能多召一个关键仆从时，再用同一目标比较换装前后的伤害。</p>'+
+ rowlinks([['灾厄召唤武器示例','https://calamitymod.wiki.gg/wiki/Sirius'],['虚空召唤图鉴','https://callofvoid.wiki/cn/']])+
+ '<button class="forgeopen" data-forge="rolls">← 返回本阶段词条</button></section>';
+}
+
 function card(r,idx,first){
  const [kind,name,en,how,why,url,id]=r,prev=D.slice(0,state.i).some(x=>x.items.some(y=>y[6]===id)),isNew=!prev;
  const flag=({'主武器':'首选仆从','护甲':'主套','时装甲':'时装栏','备选甲':'替换套装','饰品':'装备栏','时装饰品':'时装栏','主鞭':'首选鞭子','副鞭':'替换鞭','特化':'可选调整'})[kind]||kind;
  const showRecipe=!!db.formula[id]&&!db.armorNames[id];
- return '<article id="i'+idx+'" class="item '+(kind==='主武器'?'special':'')+'"><div class="ico">'+pic(id)+'</div><div class="itemtext"><div class="name"><strong>'+esc(name)+'</strong><span class="tag">'+flag+'</span>'+(prev?'<span class="keep">可沿用</span>':'')+'</div><div class="latin">'+esc(en)+'　·　'+esc(db.mods[id.split(':')[0]])+'</div><p>'+esc(how)+'</p><p class="usage">'+esc(why)+'</p><div class="links">'+(showRecipe?'<button data-formula="'+id+'">查看材料树</button>':'')+'<button data-copy="'+esc(db.armorNames[id]||name)+'">'+(db.armorNames[id]?'复制「'+esc(db.armorNames[id])+'」':'复制中文名')+'</button>'+link('资料',url)+'</div></div>'+check('items',id,'标记已拿到'+name)+'</article>'
+ return '<article id="i'+idx+'" class="item '+(kind==='主武器'?'special':'')+'"><div class="ico">'+pic(id)+'</div><div class="itemtext"><div class="name"><strong>'+esc(name)+'</strong><span class="tag">'+flag+'</span>'+(prev?'<span class="keep">可沿用</span>':'')+'</div><div class="latin">'+esc(en)+'　·　'+esc(db.mods[id.split(':')[0]])+'</div>'+rollBox(r)+'<p>'+esc(how)+'</p><p class="usage">'+esc(why)+'</p><div class="links">'+(showRecipe?'<button data-formula="'+id+'">查看材料树</button>':'')+'<button data-copy="'+esc(db.armorNames[id]||name)+'">'+(db.armorNames[id]?'复制「'+esc(db.armorNames[id])+'」':'复制中文名')+'</button>'+link('资料',url)+'</div></div>'+check('items',id,'标记已拿到'+name)+'</article>'
 }
 function group(title,meta,ids){
  let x=D[state.i];const arr=x.items.map((v,i)=>[v,i]).filter(([v,i])=>ids.includes(v[0]));
@@ -256,14 +379,14 @@ function group(title,meta,ids){
 const sLinks={'灾劫':[['发讯器','https://terrariamods.wiki.gg/wiki/Catalyst/Astral_Communicator'],['辉恒星矿','https://terrariamods.wiki.gg/wiki/Catalyst/Metanova_Ore'],['月后补打','https://steamcommunity.com/sharedfiles/filedetails/?id=2976739190']],'旧神之猎':[['古泽玛','https://terrariamods.wiki.gg/wiki/Hunt_of_the_Old_God/Goozma']],'虚空召唤':[['模组图鉴','https://callofvoid.wiki/cn/']],'众神之怒':[['创意工坊','https://steamcommunity.com/sharedfiles/filedetails/?id=2995193002']]};
 function branch(s){
  let j=S.indexOf(s),[at,mod,name,when,how,tip,url,img]=s;
- return '<article class="item branch" id="b'+j+'"><div class="ico">'+pic(img)+'</div><div class="itemtext"><div class="name"><strong>'+esc(name)+'</strong><span class="tag">'+esc(mod)+'</span></div><div class="when">'+esc(when)+'</div><p>'+esc(how)+'</p><p class="usage">'+esc(tip)+'</p><div class="links">'+(mode==='side'?'<button data-stage="'+at+'">主线 '+fmt(at)+' ↗</button>':'')+(db.formula[img]?'<button data-formula="'+img+'">材料树</button>':'')+link('参考',url)+(sLinks[mod]||[]).map(([n,u])=>link(n,u)).join('')+'</div></div>'+check('bonus',j,'标记已完成'+name)+'</article>'
+ return '<article class="item branch" id="b'+j+'"><div class="ico">'+pic(img)+'</div><div class="itemtext"><div class="name"><strong>'+esc(name)+'</strong><span class="tag">'+esc(mod)+'</span></div><div class="when">'+esc(when)+'</div>'+sideRoll(at,img)+'<p>'+esc(how)+'</p><p class="usage">'+esc(tip)+'</p><div class="links">'+(mode==='side'?'<button data-stage="'+at+'">主线 '+fmt(at)+' ↗</button>':'')+(db.formula[img]?'<button data-formula="'+img+'">材料树</button>':'')+link('参考',url)+(sLinks[mod]||[]).map(([n,u])=>link(n,u)).join('')+'</div></div>'+check('bonus',j,'标记已完成'+name)+'</article>'
 }
 function heading(no,text,tip=''){return '<div class="sectionTitle"><span>'+no+'</span><h2>'+text+'</h2><small>'+tip+'</small></div>'}
 function rowlinks(list){return '<div class="refs">'+list.map(([n,s])=>link(n,s)).join('')+'</div>'}
 
 function summaryLoad(d){
  const set=(k)=>d.items.filter(it=>it[0]===k);
- const row=(label,pick,extra='')=>'<div class="rack '+extra+'"><b>'+label+'</b><div class="strip">'+pick.map(it=>'<button class="slot" data-caption="'+esc(it[0]==='主武器'?'仆从':it[0]==='护甲'?'主甲':it[0])+'" data-anchor="i'+d.items.indexOf(it)+'" title="'+esc(it[1])+'"><span>'+pic(it[6])+'</span>'+esc(it[1].replace(/套装|盔甲/,'套').replace(/.*『(.*)』/,'$1'))+'</button>').join('')+'</div></div>';
+ const row=(label,pick,extra='')=>'<div class="rack '+extra+'"><b>'+label+'</b><div class="strip">'+pick.map(it=>'<button class="slot" data-caption="'+esc(it[0]==='主武器'?'仆从':it[0]==='护甲'?'主甲':it[0])+'" data-anchor="i'+d.items.indexOf(it)+'" title="'+esc(it[1])+'"><span>'+pic(it[6])+'</span>'+esc(it[1].replace(/套装|盔甲/,'套').replace(/.*『(.*)』/,'$1'))+slotRoll(it)+'</button>').join('')+'</div></div>';
  return row('出战',[...set('主武器'),...set('主鞭'),...set('哨兵'),...set('护甲'),...set('时装甲'),...set('翅膀')],'battle')+row('装备栏',set('饰品'))+row('时装栏',set('时装饰品'),'vanity');
 }
 const hints=D.map(d=>d.hint);
@@ -511,7 +634,7 @@ function main(){
  '<div class="routebar"><strong>挑战顺序</strong><span>'+esc(d.boss)+'</span></div>'+
  '<div class="advice"><div><b>召唤打法</b>　'+esc(d.plan)+'</div></div>'+
  '<div class="jump"><button data-anchor="equip">装备获取</button><button data-anchor="stagePowers">永久强化</button><button data-anchor="boss">召唤与打法</button>'+(bs.length?'<button data-anchor="extra">附属支线 '+bs.length+'</button>':'')+'<button data-page="prep">战前准备</button><button data-advance="1">'+(chosen?'已完成 ✓':'完成本阶段 ✓')+'</button></div>'+
- '<div class="loadout"><div class="sub"><h3>双栏配装</h3><small>主甲在前，时装甲在后 · 点图标查来源</small></div>'+summaryLoad(d)+'<p>'+esc(hints[i])+'</p></div>'+
+ '<div class="loadout"><div class="sub"><h3>双栏配装</h3><small>主甲在前，时装甲在后 · 点图标查来源</small></div>'+forgeBar(i)+summaryLoad(d)+'<p>'+esc(hints[i])+'</p></div>'+
  stageShortcut(i,nearby)+
  '<section id="equip">'+heading('01','装备获取','勾选标记已获得，同名装备跨阶段同步')+
  group('仆从与额外攻击','首选优先，备选按敌人调整',['主武器','备选','爆发'])+
@@ -546,16 +669,16 @@ function sortedSide(mod){return era.map((e,g)=>{
 function prepRows(arr){return '<div class="stack">'+arr.map(([id,z,how,why])=>'<article class="item compact"><div class="ico">'+pic(id)+'</div><div class="itemtext"><strong>'+z+'</strong><p>'+how+'</p>'+(why?'<p class="usage">'+why+'</p>':'')+'</div></article>').join('')+'</div>'}
 function guide(){
 return banner('开局先读　·　补给与配置','战前准备','想少重打，先保证机动和生命，再用多余的格子补伤害。','van:LifeCrystal' in db.sprites?'van:LifeCrystal':'van:HeartLantern')+
- '<div class="jump"><button data-anchor="config">当前设置</button><button data-anchor="squad">毕业配队</button><button data-anchor="hp">永久加血</button><button data-anchor="buff">药水</button><button data-anchor="ground">战场</button><button data-anchor="lab">实验室</button></div>'+
+ '<div class="jump"><button data-anchor="config">当前设置</button><button data-anchor="forge">重铸词条</button><button data-anchor="squad">毕业配队</button><button data-anchor="hp">永久加血</button><button data-anchor="buff">药水</button><button data-anchor="ground">战场</button><button data-anchor="lab">实验室</button></div>'+
  '<section id="config">'+heading('01','双栏模组开荒')+
  '<div class="hintpanel"><div class="keys">'+prepShort+'<span><kbd>C</kbd> 怒气</span><span><kbd>Q</kbd> 肾上腺素</span></div>'+
  '<p><b>先选难度。</b>普通种子、专家世界、先不开灾厄额外难度，可以拿专家宝藏袋。想少受伤也可选经典。复仇模式才有完整的怒气与肾上腺素机制，有对应量表时再用 C、Q。安装炼狱模组不会自动选中炼狱难度。</p>'+
  '<p><b>双栏分工</b>　这份配装使用 Antisocial 的时装甲效果。常规饰品先配召唤输出，时装栏放冲刺、恢复和防御。若某件装备无法放入时装位，试着与普通位互换。翅膀单独佩戴。专家通常为 5+5、6+6、7+7，大师起步 6+6，肉后 7+7。经典少格时先撤末位，保留机动和召唤核心。</p>'+
- '<p><b>重铸与持武</b>　仆从和哨兵先试无情，能出传奇的鞭子选传奇。开荒可试 6 护佑加 4 险恶，肉后 7 加 5，毕业 6 加 8。生存困难再提高护佑比例。手持其他职业武器时，灾厄通常把召唤伤害降到 75%，工具和无职业物品通常豁免。</p>'+
+ '<p><b>持武与重铸</b>　手持其他职业武器时，灾厄通常把召唤伤害降到 75%，工具和无职业物品通常豁免。<button class="forgeopen" data-anchor="forge">查看重铸词条和护甲配方 ↓</button></p>'+
  '<p><b>少挖少刷。</b>开局基地解决大部分住房，点住房面板查 NPC 条件。按 Y 在合成表搜中文、拼音或首字母，配方下再查材料来源。连锁挖矿可处理多种灾厄矿。用魔法存储连接存储核心、存储单元与制作单元。缺寒元矿、熔渣矿、龙蒿矿先看灾厄矿商，库存会按进度解锁。</p>'+
  '<p><b>练习时。</b>「更好的体验」示例配置使用召唤物免消耗和药水数量阈值 10。按 N 确认对应开关，再用一组廉价药水或召唤物试一下。特殊物品未必适用。需要墓地转换时，检查是否禁止掉落墓碑。拿不到阿比盖尔时优先做钨钢控制器。</p>'+
  '<p><b>召唤师协会</b>　按 Y 搜 Minion Loadout Book，保存一键召唤阵容。升级 Automatic Minion Loadout Book 可在复活后自动召回。先点施法桌和战争桌，再喝召唤药水、召满仆从、放哨兵。鞭中目标后专心走位，换敌人才重新标记。</p>'+
- rowlinks([['永久强化','https://calamitymod.wiki.gg/wiki/Permanent_power-ups'],['复仇与怒气','https://calamitymod.wiki.gg/wiki/Rage_Meter'],['社交栏','https://steamcommunity.com/sharedfiles/filedetails/?id=2564872136'],['矿商','https://steamcommunity.com/sharedfiles/filedetails/?id=3301165007'],['召唤师协会','https://steamcommunity.com/workshop/filedetails/?id=2561619075'],['召唤伤害规则','https://calamitymod.wiki.gg/wiki/Summoner_penalty']])+'</section>'+ squadBox()+
+ rowlinks([['永久强化','https://calamitymod.wiki.gg/wiki/Permanent_power-ups'],['复仇与怒气','https://calamitymod.wiki.gg/wiki/Rage_Meter'],['社交栏','https://steamcommunity.com/sharedfiles/filedetails/?id=2564872136'],['矿商','https://steamcommunity.com/sharedfiles/filedetails/?id=3301165007'],['召唤师协会','https://steamcommunity.com/workshop/filedetails/?id=2561619075'],['召唤伤害规则','https://calamitymod.wiki.gg/wiki/Summoner_penalty']])+'</section>'+forgeBook()+squadBox()+
  '<section id="hp">'+heading('02','永久加血','进度与永久强化清单同步')+
  '<div class="advice">吃 15 颗生命水晶到 400 血。打完血肉墙就去地下丛林，准备 25 颗生命果。吃 20 颗到 500 血，另 1 颗丢进微光换防御，剩下 4 颗留作以下配方。四种果实各加 25 生命，合计达到 600。旧神之猎的三枚金源魂还能再加 30。</div><div class="stack powerStack">'+db.boost.map(r=>powerCard(byPower.get('CalamityMod:'+r[4]),'prep')).join('')+'</div><div class="links"><button data-open-power="生存">查看全部生存强化与获取方式 →</button></div></section>'+
  '<section id="buff">'+heading('03','七种常备药剂')+'<div class="advice">先备铁皮、再生、敏捷和一份食物。用空瓶在水边做水瓶，再把一个空瓶放在平台上作为制作站。药水也能从炼金术士等 NPC 处购买。灵液瓶要用灌注站。</div>'+prepRows(db.potions)+rowlinks([['药剂配方','https://terraria.wiki.gg/wiki/Potions'],['灵液瓶','https://terraria.wiki.gg/wiki/Flask_of_Ichor']])+'</section>'+
@@ -594,7 +717,7 @@ D.forEach((d,i)=>{
 });
 S.forEach((r,j)=>index.push([r[2],r[1]+'　'+r[3],norm(r),'side',r[0],'b'+j]));
 db.potions.concat(db.arena).forEach(r=>index.push([r[1],'战前准备',norm(r),'prep',0,db.potions.includes(r)?'buff':'ground']));
-[['永久加血','hp','沐血柑橘 奇迹之果 污浊云莓 圣佑草莓 生命水晶 生命果'],['实验室与密码破译器','lab','嘉登能源电池 解密 原型图'],['常用设置和词缀','config','按键 快捷键 时装栏 重铸 护佑 险恶']].forEach(([z,id,keywords])=>index.push([z,'战前准备',norm(z+keywords),'prep',0,id]));
+[['永久加血','hp','沐血柑橘 奇迹之果 污浊云莓 圣佑草莓 生命水晶 生命果'],['实验室与密码破译器','lab','嘉登能源电池 解密 原型图'],['重铸词条 · 护佑和险恶怎么分','forge','护佑 护佑的 险恶 词缀 锻造 词条 前缀 时装饰品 重铸 哥布林工匠 无情 传奇 神话 恶魔 翅膀 召唤 武器'],['护甲词条与材料配方','stones','虚空召唤 石板 盔甲 重铸 词缀 赋词 头盔 胸甲 护腿 时装甲 再生 守护 清刻之刃 奇迹 神铸 鲁莽 唤灵 巫祝 附魔卷轴 起源宝珠'],['常用设置和词缀','config','按键 快捷键 时装栏']].forEach(([z,id,keywords])=>index.push([z,'战前准备',norm(z+keywords),'prep',0,id]));
 index.push(['毕业配队与栏位试算','战前准备',norm('毕业配队 仆从栏 召唤栏 栏位试算 召唤师协会 一键召唤'), 'prep',0,'squad']);
 const input=$('#search'),results=$('#results');let hits=[];
 function clearSearch(){results.hidden=true;input.value=''}
@@ -612,6 +735,8 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.hit!==undefined)return showHit(+d.hit); if(d.cap){$('#cap').value=d.cap;$('#squadResult').innerHTML=suggest(+d.cap);return}
  if(powerClick(b,d))return;
+ if(d.plan!==undefined)return setPlan(Number(d.plan));
+ if(d.forge){mode=d.forge==='rolls'?'route':'prep';clearSearch();return draw(d.forge)}
  if(d.page){mode=d.page;clearSearch();return draw()}
  if(d.stage!==undefined){clearSearch();return change(d.stage,d.go)}
  if(d.anchor)return jumpTo(d.anchor);
